@@ -100,11 +100,41 @@ footer{text-align:center;padding:10px 16px}.pay,.rewc{max-width:340px;margin:20p
 #bm .panel{max-height:94vh}
 #pa{display:none}
 @media print{body>*{display:none!important}body>#pa{display:block!important}#pa .bill{box-shadow:none;border:0;max-width:340px;margin:0 auto}}
+
+/* Pizza-making opening animation */
+#splash.pizza-intro{position:relative;inset:auto;z-index:50;display:block;width:100%;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#fff0d6 0,#f7e7d8 48%,#f7f5f2 100%);color:#24180f;padding:38px 18px 30px;text-align:center}
+.intro-head{padding:10px 0 4px}.intro-kicker{font-size:11px;letter-spacing:.38em;font-weight:800;color:#9a542b}.intro-head h1{font-size:clamp(27px,5vw,48px);margin:12px 0 6px;letter-spacing:-.04em}.intro-head p{margin:0;color:#785c4b;font-size:14px}
+.pizza-show{position:relative;width:min(100%,760px);height:clamp(390px,66vh,590px);margin:8px auto 0;overflow:hidden;perspective:900px}
+.pizza-plate{position:absolute;left:50%;top:53%;width:min(68vw,460px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) rotateX(62deg);background:radial-gradient(circle,#fffaf0 0 57%,#e7d4bd 58% 63%,#bba18a 64% 66%,transparent 67%);box-shadow:0 28px 40px #6b3b252c;animation:platePop 1s .2s both}
+.pizza-base{position:absolute;left:50%;top:49%;width:min(55vw,370px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) rotateX(57deg) scale(.45);opacity:0;background:radial-gradient(circle,#efc879 0 62%,#a95022 63% 68%,#e8a84d 69% 73%,#9b481f 74% 77%,transparent 78%);box-shadow:0 18px 28px #5b2a1d66;animation:pizzaRise 1.5s 1s cubic-bezier(.2,.8,.2,1) forwards}
+.pizza-sauce{position:absolute;inset:13%;border-radius:50%;background:radial-gradient(circle,#b83b20 0 63%,transparent 65%);opacity:.9}.pizza-cheese{position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle,#f6d96f 0 64%,transparent 66%);opacity:.96}
+.pt{position:absolute;width:9%;height:9%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9870,#ad2e18 72%);box-shadow:0 2px 4px #71301c;opacity:0;animation:topFall .9s forwards}.p1{left:25%;top:27%;animation-delay:2.8s}.p2{left:54%;top:20%;animation-delay:3.1s}.p3{left:68%;top:48%;animation-delay:3.4s}.p4{left:39%;top:65%;animation-delay:3.7s}.p5{left:22%;top:52%;animation-delay:4s}.p6{left:52%;top:47%;animation-delay:4.3s}
+.herb{position:absolute;width:8%;height:3%;border-radius:100% 0 100% 0;background:linear-gradient(90deg,#315c2a,#a1ba55);opacity:0;animation:topFall .9s forwards}.h1{left:43%;top:36%;animation-delay:3.3s}.h2{left:62%;top:62%;animation-delay:3.9s}.h3{left:30%;top:45%;animation-delay:4.5s}
+.orbit{position:absolute;z-index:4;font-size:clamp(27px,5vw,48px);filter:drop-shadow(0 8px 7px #6c3b2740);opacity:0;animation:floatFood 5s 1.6s ease-in-out infinite alternate,orbitIn .8s forwards}.o1{left:13%;top:25%;animation-delay:1.5s,1.5s}.o2{right:13%;top:22%;animation-delay:1.8s,1.8s}.o3{left:12%;top:60%;animation-delay:2.1s,2.1s}.o4{right:12%;top:62%;animation-delay:2.4s,2.4s}.o5{left:48%;top:9%;animation-delay:2.7s,2.7s}
+.fallen-box{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:min(86%,440px);min-height:78px;padding:11px 16px;border:1px solid #caa889;border-radius:18px;background:#fffaf0d9;box-shadow:0 12px 30px #75452b24;display:flex;flex-direction:column;gap:3px;z-index:5}.fallen-box b{font-size:10px;letter-spacing:.22em;color:#96552e}.fallen-box span{font-size:21px}.fallen-box small{font-size:10px;color:#896b57}
+.oven-flash{position:absolute;inset:15% 15% 25%;border-radius:50%;background:radial-gradient(ellipse,#ff9b3a55,transparent 65%);opacity:0;pointer-events:none;animation:ovenPulse 2.4s 5s forwards}
+.intro-action{max-width:420px;margin:14px auto 0}.intro-action .btn{margin:0}.intro-action small{display:block;margin-top:10px;color:#8a6c58;font-size:11px}
+@keyframes platePop{from{opacity:0;transform:translate(-50%,-40%) rotateX(62deg) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) rotateX(62deg) scale(1)}}
+@keyframes pizzaRise{to{opacity:1;transform:translate(-50%,-50%) rotateX(57deg) scale(1)}}@keyframes topFall{0%{opacity:0;transform:translateY(-150px) scale(.35)}70%{opacity:1;transform:translateY(8px) scale(1.12)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes orbitIn{to{opacity:1}}@keyframes floatFood{to{translate:12px -22px;rotate:15deg}}@keyframes ovenPulse{20%,70%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.2)}}
+@media(max-width:600px){#splash.pizza-intro{padding:28px 12px 22px}.pizza-show{height:440px}.pizza-base{width:72vw}.pizza-plate{width:86vw}.fallen-box{bottom:0}}
+
 </style></head><body>
 <div id="bgx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 
-<div id="splash"><div id="tapw"><h1>The Food Corner</h1><button class="btn" id="tapb" data-i="tap"></button></div><video id="vid" playsinline hidden></video><button id="skip" class="pill" data-i="skip" hidden></button></div>
-<div id="lang" hidden><h2>Choose your language</h2><button class="btn" data-l="en">English</button><button class="btn w" data-l="hi">Hindi</button></div>
+<section id="splash" class="pizza-intro">
+ <div class="intro-head"><div class="intro-kicker">THE FOOD CORNER</div><h1>Freshness in every bite</h1><p>Watch your pizza come together</p></div>
+ <div class="pizza-show" aria-label="Animated pizza with falling toppings">
+  <div class="orbit o1">🍅</div><div class="orbit o2">🧀</div><div class="orbit o3">🍄</div><div class="orbit o4">🫑</div><div class="orbit o5">🌿</div>
+  <div class="pizza-plate"></div><div class="pizza-base"><div class="pizza-sauce"></div><div class="pizza-cheese"></div>
+   <i class="pt p1"></i><i class="pt p2"></i><i class="pt p3"></i><i class="pt p4"></i><i class="pt p5"></i><i class="pt p6"></i><i class="herb h1"></i><i class="herb h2"></i><i class="herb h3"></i>
+  </div>
+  <div class="fallen-box"><b>FRESH TOPPINGS</b><span>🍅　🧀　🍄　🫑　🌿　🧅</span><small>Extra toppings, freshly prepared</small></div>
+  <div class="oven-flash"></div>
+ </div>
+ <div class="intro-action"><button class="btn" id="enterMenu">THE FOOD · ENTER →</button><small>Scroll to enjoy the making of your pizza</small></div>
+</section>
+<div id="lang" hidden></div>
 
 <div id="cust" hidden>
 <nav id="nav" class="glass"><div class="logo"><i>🍽</i>The Food Corner</div>
@@ -195,15 +225,11 @@ function musicStart(){if(MU.c){MU.c.resume();return}try{var c=MU.c=new(window.Au
  play();setInterval(play,5000);$("mus").textContent=MU.on?"🎵":"🔇"}catch(e){}}
 $("mus").onclick=function(){if(!MU.g)return;MU.on=!MU.on;MU.g.gain.value=MU.on?.6:0;jset("fc_mu",MU.on?1:0);$("mus").textContent=MU.on?"🎵":"🔇"};
 
-/* ---- splash + language ---- */
-var went=false;function toLang(){if(went)return;went=true;$("splash").hidden=true;$("vid").pause();$("lang").hidden=false}
-if(isCounter){$("splash").hidden=true;$("ctr").hidden=false}else{
- $("vid").src=VID;
- $("tapb").onclick=function(){$("tapw").hidden=true;var v=$("vid");v.hidden=false;$("skip").hidden=false;v.muted=false;v.play().catch(function(){v.muted=true;v.play().catch(toLang)});v.onended=toLang;setTimeout(toLang,9000)};
- $("skip").onclick=toLang;
- document.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){lang=b.dataset.l;$("lang").hidden=true;$("cust").hidden=false;apply();blip();musicStart()}})}
+/* ---- pizza opening + direct menu entry ---- */
+var went=false;
+function enterTheMenu(){if(went)return;went=true;$("splash").hidden=true;$("cust").hidden=false;lang="en";apply();blip();musicStart();window.scrollTo(0,0)}
+if(isCounter){$("splash").hidden=true;$("ctr").hidden=false}else{$("enterMenu").onclick=enterTheMenu;}
 apply();
-
 /* ---- menu ---- */
 var qty={},price={},sets={},cp=null,sending=false,placing=null,confBusy=false,lastNames=[];
 var M=MENU.split("|").map(function(c){var p=c.split("#");return{c:p[0],it:p[1].split(";").map(function(i){var q=i.split("~");return{n:q[0],p:+q[1],i:+q[2]}})}});
